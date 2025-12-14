@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo - Responsivo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🧠 Quiz de Programação</h1>
+            <div class="stats">
+                <span id="perguntaAtual">1</span> / <span id="totalPerguntas">10</span>
+                <span id="pontuacao">0</span> pontos
+            </div>
+        </header>
+
+        <!-- Barra de Progresso -->
+        <div class="progresso">
+            <div id="barraProgresso" class="barra"></div>
+        </div>
+
+        <!-- Conteúdo Principal -->
+        <main id="quizMain">
+            <!-- Tela Inicial -->
+            <div id="telaInicial" class="tela ativa">
+                <h2>Bem-vindo ao Quiz!</h2>
+                <p>Teste seus conhecimentos em HTML, CSS e JS</p>
+                <button class="btn-iniciar" onclick="iniciarQuiz()">🚀 Iniciar Quiz</button>
+                <p class="melhor-pontuacao">🏆 Melhor: <span id="melhorPontuacao">0</span></p>
+            </div>
+
+            <!-- Tela de Pergunta -->
+            <div id="telaPergunta" class="tela">
+                <div class="pergunta-container">
+                    <h3 id="textoPergunta"></h3>
+                    <div id="opcoes" class="opcoes"></div>
+                    <button class="btn-proxima" id="btnProxima" onclick="proximaPergunta()" disabled>Próxima</button>
+                </div>
+            </div>
+
+            <!-- Tela Final -->
+            <div id="telaFinal" class="tela">
+                <h2 id="tituloFinal">Quiz Concluído!</h2>
+                <p class="pontuacao-final" id="pontuacaoFinal"></p>
+                <div class="botoes-finais">
+                    <button class="btn" onclick="reiniciarQuiz()">🔄 Jogar Novamente</button>
+                    <button class="btn" onclick="mostrarRanking()">🏆 Ranking</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Timer -->
+        <div id="timer" class="timer">⏱️ 30s</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
